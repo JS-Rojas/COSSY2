@@ -239,12 +239,12 @@ section{position:relative}
 /* the day names stay in view while the long grid scrolls under them */
 .cal-head{display:grid;grid-template-columns:var(--axis) repeat(3,minmax(0,1fr));position:sticky;top:var(--nav-h);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .cal-grid{display:grid;grid-template-columns:var(--axis) minmax(0,1fr)}
-.axis{position:relative;height:calc(490 * var(--ppm));margin-top:12px}
+.axis{position:relative;height:calc(480 * var(--ppm));margin-top:12px}
 .axis span{position:absolute;right:10px;top:calc(var(--m) * var(--ppm));transform:translateY(-50%);font:400 .7rem var(--f-mono);color:var(--muted)}
 .days{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .cal-head h3{display:flex;align-items:baseline;gap:10px;padding:12px 12px 10px;font:300 clamp(2.5rem,4.4vw,3.4rem)/1 var(--f-display);letter-spacing:-.02em}
 .cal-head h3 span{font:600 .72rem/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-ink)}
-.day ol{position:relative;height:calc(490 * var(--ppm));margin:12px 0 13px;padding:0;list-style:none;border-left:1px solid var(--line);
+.day ol{position:relative;height:calc(480 * var(--ppm));margin:12px 0 13px;padding:0;list-style:none;border-left:1px solid var(--line);
   background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% calc(60 * var(--ppm));box-shadow:0 1px 0 var(--line)}
 .blk{position:absolute;left:6px;right:6px;top:calc(var(--s) * var(--ppm) + 1px);height:calc(var(--d) * var(--ppm) - 2px);overflow:hidden;
   padding:6px 10px 4px;border-left:4px solid var(--c);background:linear-gradient(var(--bgc),var(--bgc)),var(--bg);line-height:1.2;z-index:1}
@@ -259,7 +259,7 @@ section{position:relative}
 .brk{display:flex;align-items:center;gap:10px;padding:0 10px;border:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--hatch) 6px 7px),var(--bg);color:var(--muted)}
 .brk time,.brk b{display:inline;margin:0;font:500 .7rem var(--f-mono);letter-spacing:.04em}
 .brk b{font-family:var(--f-text);font-size:.82rem;letter-spacing:0}
-/* a block under 30 minutes (Final Remarks, 20 min = 36px) is too short for the stacked time / title / name, so they share one line */
+/* a block under 30 minutes is too short for the stacked time / title / name, so they share one line */
 .blk.short{display:flex;align-items:center;gap:10px;padding-block:0;white-space:nowrap}
 .blk.short time,.blk.short b,.blk.short span{margin:0}
 .blk.short b{font-size:1rem}
@@ -389,7 +389,7 @@ footer .copy{margin-top:36px;padding-top:14px;border-top:1px solid var(--foot-li
       <canvas id="brain" role="img" aria-label="A brain drawn with dots. Five dashed lines link its sampling sites to Gaussian, Poisson and exponential distributions."></canvas>
     </div>
     <dl class="facts">
-      <div class="fact"><dt class="label">When</dt><dd><b>14–16 December 2026</b><span>Monday to Wednesday, 08:00–16:10</span></dd></div>
+      <div class="fact"><dt class="label">When</dt><dd><b>14–16 December 2026</b><span>Monday to Wednesday, 08:00–16:00</span></dd></div>
       <div class="fact"><dt class="label">Where</dt><dd><b>Yachay Tech University</b><span>Urcuquí, Imbabura, Ecuador</span></dd></div>
       <div class="fact two three"><dt class="label">Keynotes</dt><dd><b>William Bialek</b><span>Princeton University, USA</span></dd><dd><b>Matteo Marsili</b><span>ICTP, Italy</span></dd><dd><b>Marta González</b><span>UC Berkeley, USA</span></dd></div>
     </dl>
@@ -436,12 +436,12 @@ footer .copy{margin-top:36px;padding-top:14px;border-top:1px solid var(--foot-li
         </li>
         <li data-id="carpio" data-reveal>
           <div><h3>Mateo Carpio</h3><p class="aff">IFISC, Spain</p></div>
-          <div class="side"><p class="meta"><span class="kind k-talk">Talk 2</span><a class="slot" href="#program" data-go="t2">Tue 15 Dec · 14:20</a><span class="mode on">Online</span></p>
+          <div class="side"><p class="meta"><span class="kind k-talk">Talk 3</span><a class="slot" href="#program" data-go="t3">Tue 15 Dec · 14:40</a><span class="mode on">Online</span></p>
             <p class="links"><a class="tlink" href="https://www.linkedin.com/in/mateo-carpio-rivas/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
         <li data-id="jose" data-reveal>
           <div><h3>María José Ayala Bolagay</h3><p class="aff">USP, Brazil</p></div>
-          <div class="side"><p class="meta"><span class="kind k-talk">Talk 3</span><a class="slot" href="#program" data-go="t3">Tue 15 Dec · 15:20</a><span class="mode on">Online</span></p>
+          <div class="side"><p class="meta"><span class="kind k-talk">Talk 2</span><a class="slot" href="#program" data-go="t2">Wed 16 Dec · 15:10</a><span class="mode on">Online</span></p>
             <p class="links"><a class="tlink" href="https://www.linkedin.com/in/mar%C3%ADa-jos%C3%A9-ayala-bolagay/?locale=en" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
       </ol>
@@ -486,7 +486,7 @@ footer .copy{margin-top:36px;padding-top:14px;border-top:1px solid var(--foot-li
       <div>
         <p class="label">When</p>
         <h3>14–16 December 2026</h3>
-        <p>Monday to Wednesday, 08:00–16:10.</p>
+        <p>Monday to Wednesday, 08:00–16:00.</p>
         <a class="tlink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Minicourse%3A+From+Probability+to+Information&amp;dates=20261214/20261217&amp;location=Yachay+Tech+University%2C+Urcuqu%C3%AD%2C+Ecuador&amp;details=https%3A%2F%2Fcossy-ec.com" target="_blank" rel="noopener">Add to Google Calendar <span class="ar" aria-hidden="true">↗</span></a>
       </div>
       <div>
@@ -1060,8 +1060,8 @@ $$("#spkList li").forEach(li => {
 
 /* ---------- program: week grid ----------
    Times are minutes after 08:00. Example: the 14:00 keynote starts at 360 and lasts 50, so its top is 360 * 1.8px = 648px
-   and its height 90px inside an 882px day (08:00-16:10). The same morning (courses and coffee) repeats each day; from Lunch on,
-   each day lists its own blocks. Tuesday differs: its keynote comes before Lunch (12:00), Lunch is 12:50-14:20, and it is
+   and its height 90px inside an 864px day (08:00-16:00). The same morning (courses and coffee) repeats each day; from Lunch on,
+   each day lists its own blocks. Tuesday differs: its keynote comes before Lunch (12:00-13:00), its Lunch is 13:00-14:30, and it is
    marked `upd` so the grid tags and tints it. Phones show one day at a time, with day tabs. */
 const hm = m => { m += 480; return String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 const MORNING = [[30, 90, "course", "Intro to Probability", "Antonio Villagomez (UV, Chile)", "", "c1"], [120, 30, "brk", "Coffee break"],
@@ -1071,11 +1071,11 @@ const DAYS = [
     [360, 50, "keynote", "Keynote Lecture 1", "Matteo Marsili (ICTP, Italy)", "Lost in Retraining", "k1"], [410, 20, "brk", "Coffee break"],
     [430, 50, "talk", "Talk 1", "Arianna Paredes (SISSA · OGS, Italy)", "", "t1"]] },
   { n: 15, dow: "Tue", name: "Tuesday", upd: true, blocks: [...MORNING,
-    [240, 50, "keynote", "Keynote Lecture 2", "Marta González (UC Berkeley, USA)", "", "k2"], [290, 90, "brk", "Lunch"],
-    [380, 50, "talk", "Talk 2", "Mateo Carpio (IFISC, Spain)", "", "t2"], [430, 10, "brk", "Coffee break"],
-    [440, 50, "talk", "Talk 3", "María José Ayala Bolagay (USP, Brazil)", "", "t3"]] },
+    [240, 60, "keynote", "Keynote Lecture 2", "Marta González (UC Berkeley, USA)", "", "k2"], [300, 90, "brk", "Lunch"],
+    [400, 50, "talk", "Talk 3", "Mateo Carpio (IFISC, Spain)", "", "t3"], [450, 30, "open", "Group Photo + Coffee Break"]] },
   { n: 16, dow: "Wed", name: "Wednesday", blocks: [...MORNING, [240, 120, "brk", "Lunch"],
-    [360, 50, "keynote", "Keynote Lecture 3", "William Bialek (Princeton, USA)", "", "k3"], [410, 20, "open", "Final Remarks", "Mario Cosenza"]] }];
+    [360, 50, "keynote", "Keynote Lecture 3", "William Bialek (Princeton, USA)", "", "k3"], [410, 20, "brk", "Coffee break"],
+    [430, 50, "talk", "Talk 2", "María José Ayala Bolagay (USP, Brazil)", "", "t2"]] }];
 // A course repeats every day; only its first block carries the id that the speaker list links to.
 function blk([s, d, type, title, who, quote, id], firstDay) {
   const time = `<time>${hm(s)}–${hm(s + d)}</time>`;
