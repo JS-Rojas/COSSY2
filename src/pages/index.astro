@@ -205,6 +205,8 @@ section{position:relative}
 .spk-list h3{font:400 1.5rem/1.1 var(--f-display);letter-spacing:-.012em}
 .spk-list .aff{margin-top:4px;color:var(--muted);font-size:.95rem}
 .spk-list .ttl{margin-top:6px;font:italic 400 1.1rem/1.25 var(--f-display)}
+.spk-list .abs{margin-top:10px;max-width:62ch;color:var(--muted);font-size:.95rem;line-height:1.5}
+.spk-list .ref{margin-top:8px}
 .spk-list .side{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px}
 .spk-list .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .spk-list .kind{font:600 .7rem/1.25 var(--f-text);letter-spacing:.14em;text-transform:uppercase}
@@ -405,12 +407,15 @@ footer .copy{margin-top:36px;padding-top:14px;border-top:1px solid var(--foot-li
       </div>
       <ol class="spk-list" id="spkList">
         <li class="key" data-id="bialek" data-reveal>
-          <div><h3>William Bialek</h3><p class="aff">Princeton University, USA</p></div>
+          <div><h3>William Bialek</h3><p class="aff">Princeton University, USA</p><p class="ttl">“Physics for Maggots”</p>
+            <p class="abs">An exploration of the physical principles that govern the flow of information during the embryonic development of the fly, and of how biological systems process information to organize complex structures with great precision.</p></div>
           <div class="side"><p class="meta"><span class="kind k-key">Keynote lecture 3</span><a class="slot" href="#program" data-go="k3">Wed 16 Dec · 14:00</a><span class="mode on">Online</span></p>
             <p class="links"><a class="tlink" href="https://wbialek.me/" target="_blank" rel="noopener">Website <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
         <li class="key" data-id="marsili" data-reveal>
-          <div><h3>Matteo Marsili</h3><p class="aff">ICTP, Italy</p><p class="ttl">“Lost in Retraining”</p></div>
+          <div><h3>Matteo Marsili</h3><p class="aff">ICTP, Italy</p><p class="ttl">“Lost in Retraining”</p>
+            <p class="abs">From the perspective of statistical physics, the lecture explores what happens when artificial intelligence models are repeatedly trained on data they generated themselves, how this process can amplify biases and lead to model collapse, and under what conditions it can be avoided.</p>
+            <p class="ref"><a class="tlink" href="https://journals.aps.org/prl/abstract/10.1103/156q-3ngc" target="_blank" rel="noopener">Reference article <span class="ar" aria-hidden="true">↗</span></a></p></div>
           <div class="side"><p class="meta"><span class="kind k-key">Keynote lecture 1</span><a class="slot" href="#program" data-go="k1">Mon 14 Dec · 14:00</a><span class="mode on">Online</span></p>
             <p class="links"><a class="tlink" href="https://www.ictp.it/member/matteo-marsili#biography" target="_blank" rel="noopener">Website <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
@@ -1074,7 +1079,7 @@ const DAYS = [
     [240, 60, "keynote", "Keynote Lecture 2", "Marta González (UC Berkeley, USA)", "", "k2"], [300, 90, "brk", "Lunch"],
     [400, 50, "talk", "Talk 3", "Mateo Carpio (IFISC, Spain)", "", "t3"], [450, 30, "open", "Group Photo + Coffee Break"]] },
   { n: 16, dow: "Wed", name: "Wednesday", blocks: [...MORNING, [240, 120, "brk", "Lunch"],
-    [360, 50, "keynote", "Keynote Lecture 3", "William Bialek (Princeton, USA)", "", "k3"], [410, 20, "brk", "Coffee break"],
+    [360, 50, "keynote", "Keynote Lecture 3", "William Bialek (Princeton, USA)", "Physics for Maggots", "k3"], [410, 20, "brk", "Coffee break"],
     [430, 50, "talk", "Talk 2", "María José Ayala Bolagay (USP, Brazil)", "", "t2"]] }];
 // A course repeats every day; only its first block carries the id that the speaker list links to.
 function blk([s, d, type, title, who, quote, id], firstDay) {
