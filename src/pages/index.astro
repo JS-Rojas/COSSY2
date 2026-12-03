@@ -254,6 +254,8 @@ section{position:relative}
 .blk b{display:block;font:400 1.15rem/1.12 var(--f-display);margin-top:2px}
 .blk span{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
 .blk em{font:italic 400 .92rem var(--f-display);color:var(--ink)}
+/* a block's talk title keeps to one line and ends in an ellipsis when it does not fit; the Speakers list shows it in full */
+.blk .q{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .course{--c:var(--teal-strong);--bgc:var(--course-bgc)}
 .keynote{--c:var(--gold);--bgc:var(--key-bgc)}
 .talk{--c:var(--blue);--bgc:var(--talk-bgc)}
@@ -435,12 +437,14 @@ footer .copy{margin-top:36px;padding-top:14px;border-top:1px solid var(--foot-li
             <p class="links"><a class="tlink" href="https://js-rojas.github.io/jsrojas.github.io/?v=2" target="_blank" rel="noopener">Website <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
         <li data-id="paredes" data-reveal>
-          <div><h3>Arianna Paredes</h3><p class="aff">SISSA · OGS, Italy</p></div>
+          <div><h3>Arianna Paredes</h3><p class="aff">SISSA · OGS, Italy</p><p class="ttl">“Forgetting the Weather: How Much Information Survives in a Forecast”</p>
+            <p class="abs">Using relative entropy to quantify the value of a weather forecast through simplified atmospheric models and ensemble predictions, exploring how forecast evolves over time, with applications to phenomena such as ENSO.</p></div>
           <div class="side"><p class="meta"><span class="kind k-talk">Talk 1</span><a class="slot" href="#program" data-go="t1">Mon 14 Dec · 15:10</a><span class="mode on">Online</span></p>
             <p class="links"><a class="tlink" href="https://www.linkedin.com/in/arianna-jparedes/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
         <li data-id="carpio" data-reveal>
-          <div><h3>Mateo Carpio</h3><p class="aff">IFISC, Spain</p></div>
+          <div><h3>Mateo Carpio</h3><p class="aff">IFISC, Spain</p><p class="ttl">“Detecting Minority-Language Communities in Online Social Networks”</p>
+            <p class="abs">Exploring how information extracted from big data can generate knowledge, focusing on the detection and characterization of minority-language communities in online social networks.</p></div>
           <div class="side"><p class="meta"><span class="kind k-talk">Talk 3</span><a class="slot" href="#program" data-go="t3">Tue 15 Dec · 14:40</a><span class="mode on">Online</span></p>
             <p class="links"><a class="tlink" href="https://www.linkedin.com/in/mateo-carpio-rivas/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></p></div>
         </li>
@@ -1074,10 +1078,10 @@ const MORNING = [[30, 90, "course", "Intro to Probability", "Antonio Villagomez 
 const DAYS = [
   { n: 14, dow: "Mon", name: "Monday", blocks: [[0, 30, "open", "Opening Ceremony"], ...MORNING, [240, 120, "brk", "Lunch"],
     [360, 50, "keynote", "Keynote Lecture 1", "Matteo Marsili (ICTP, Italy)", "Lost in Retraining", "k1"], [410, 20, "brk", "Coffee break"],
-    [430, 50, "talk", "Talk 1", "Arianna Paredes (SISSA · OGS, Italy)", "", "t1"]] },
+    [430, 50, "talk", "Talk 1", "Arianna Paredes (SISSA · OGS, Italy)", "Forgetting the Weather: How Much Information Survives in a Forecast", "t1"]] },
   { n: 15, dow: "Tue", name: "Tuesday", upd: true, blocks: [...MORNING,
     [240, 60, "keynote", "Keynote Lecture 2", "Marta González (UC Berkeley, USA)", "", "k2"], [300, 90, "brk", "Lunch"],
-    [400, 50, "talk", "Talk 3", "Mateo Carpio (IFISC, Spain)", "", "t3"], [450, 30, "open", "Group Photo + Coffee Break"]] },
+    [400, 50, "talk", "Talk 3", "Mateo Carpio (IFISC, Spain)", "Detecting Minority-Language Communities in Online Social Networks", "t3"], [450, 30, "open", "Group Photo + Coffee Break"]] },
   { n: 16, dow: "Wed", name: "Wednesday", blocks: [...MORNING, [240, 120, "brk", "Lunch"],
     [360, 50, "keynote", "Keynote Lecture 3", "William Bialek (Princeton, USA)", "Physics for Maggots", "k3"], [410, 20, "brk", "Coffee break"],
     [430, 50, "talk", "Talk 2", "María José Ayala Bolagay (USP, Brazil)", "", "t2"]] }];
@@ -1086,7 +1090,7 @@ function blk([s, d, type, title, who, quote, id], firstDay) {
   const time = `<time>${hm(s)}–${hm(s + d)}</time>`;
   if (type.startsWith("brk")) return `<li class="blk ${type}" style="--s:${s};--d:${d}">${time}<b>${title}</b></li>`;
   const anchor = id && (firstDay || id[0] !== "c") ? ` id="b-${id}"` : "";
-  return `<li class="blk ${type}${d < 30 ? " short" : ""}"${anchor} style="--s:${s};--d:${d}">${time}<b>${title}</b>${quote ? `<span><em>“${quote}”</em></span>` : ""}${who ? `<span>${who}</span>` : ""}</li>`;
+  return `<li class="blk ${type}${d < 30 ? " short" : ""}"${anchor} style="--s:${s};--d:${d}">${time}<b>${title}</b>${quote ? `<span class="q" title="${quote}"><em>“${quote}”</em></span>` : ""}${who ? `<span>${who}</span>` : ""}</li>`;
 }
 $("#cal").innerHTML =
   `<div class="cal-tabs" id="calTabs">${DAYS.map((d, i) => `<button type="button" data-i="${i}" aria-current="${i === 0}"><b>${d.n}</b>${d.dow}<span class="sr"> December${d.upd ? ", updated schedule" : ""}</span>${d.upd ? `<i class="dot" aria-hidden="true"></i>` : ""}</button>`).join("")}</div>
